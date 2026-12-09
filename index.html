@@ -7,14 +7,13 @@
 <meta name="description" content="Барбершоп в Красноярске: мужские стрижки, бритьё, борода. Запись на точное время, без очередей.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101012">
-<link rel="canonical" href="https://wyhahx.github.io/barbershop-demo/">
+<link rel="canonical" href="https://wyhahx.github.io/barber-2/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="ТОПОР">
 <meta property="og:title" content="ТОПОР — барбершоп в Красноярске">
 <meta property="og:description" content="Стрижки, бритьё, борода. Запись на время.">
-<meta property="og:image" content="img/hero.jpg">
-<meta property="og:url" content="https://wyhahx.github.io/barbershop-demo/">
+<meta property="og:url" content="https://wyhahx.github.io/barber-2/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
@@ -184,6 +183,79 @@ h2 em{font-style:normal;color:var(--accent)}
 .d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s}
 
 /* ===== АДАПТИВ ===== */
+
+/* ===== HERO БЕЗ ФОТО: типографика + латунь ===== */
+.hero--type{min-height:100svh;align-items:center;background:var(--bg)}
+.hero--type::before{content:'';position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(90ch 60ch at 82% 18%, rgba(217,164,65,.16), transparent 62%),
+    radial-gradient(70ch 50ch at 6% 92%, rgba(217,164,65,.08), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 1px, transparent 1px 9px);
+  pointer-events:none}
+.hero--type .hero-in{position:relative;z-index:2}
+.hero--type .hero-lbl{color:var(--accent);opacity:1}
+.hero--type .hero-lbl::before{background:var(--accent)}
+.hero--type h1{font-size:clamp(40px,9.2vw,132px);line-height:.94;letter-spacing:-.045em;
+  max-width:14ch;color:var(--ink)}
+.hero--type h1 em{font-style:normal;color:var(--accent)}
+.hero--type .hero-lede{color:var(--muted);opacity:1;font-weight:300;max-width:44ch}
+.hero--type .hero-acts .btn-line{border-color:var(--line);color:var(--ink)}
+.hero--type .hero-acts .btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero--type .hero-facts{border-top-color:var(--line)}
+.hero--type .fact span{color:var(--muted);opacity:1}
+.hero--type .fact b{color:var(--ink)}
+
+/* ===== ГАЛЕРЕЯ БЕЗ ФОТО ===== */
+.grid--type .card{background:var(--bg2);aspect-ratio:1/1;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:clamp(18px,2.4vw,28px);overflow:hidden;
+  border:1px solid var(--line);transition:border-color .5s var(--ease),transform .5s var(--ease)}
+.grid--type .card::before{content:attr(data-n);position:absolute;top:clamp(14px,2vw,22px);
+  left:clamp(18px,2.4vw,26px);font-family:var(--font-display);font-size:clamp(34px,4.6vw,58px);
+  line-height:1;color:rgba(217,164,65,.16);transition:color .5s var(--ease)}
+.grid--type .card::after{content:'';position:absolute;right:-30%;top:-30%;width:90%;height:90%;
+  border-radius:50%;background:radial-gradient(circle, rgba(217,164,65,.1), transparent 68%);
+  transition:transform .7s var(--ease)}
+.grid--type .card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.grid--type .card:hover::before{color:rgba(217,164,65,.4)}
+.grid--type .card:hover::after{transform:scale(1.15)}
+.grid--type .card b{position:relative;z-index:1;display:block;
+  font-family:var(--font-display);font-weight:500;font-size:clamp(17px,1.9vw,24px);
+  line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.grid--type .card i{position:relative;z-index:1;display:block;margin-top:8px;font-style:normal;
+  font-size:13.5px;line-height:1.45;color:var(--muted);font-weight:300}
+.grid--type .card.wide{aspect-ratio:auto;grid-column:span 2;min-height:clamp(190px,24vw,260px)}
+.grid--type .card.wide b{font-size:clamp(22px,2.8vw,34px);max-width:14ch}
+
+/* ===== СПЛИТ БЕЗ ФОТО ===== */
+.split--type{grid-template-columns:.9fr 1.1fr;align-items:start}
+.split-mark{border-radius:var(--r-card);border:1px solid var(--line);background:var(--bg2);
+  padding:clamp(22px,3vw,36px);display:grid;gap:clamp(16px,2.4vw,26px)}
+.sm-row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+  padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid var(--line)}
+.sm-row:last-child{padding-bottom:0;border-bottom:0}
+.sm-row b{font-family:var(--font-display);font-size:clamp(26px,3.4vw,44px);line-height:1;
+  font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.sm-row span{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.4}
+
+/* ===== ФИНАЛ БЕЗ ФОТО ===== */
+.final--type{background:radial-gradient(70ch 50ch at 50% 0%, rgba(217,164,65,.18), transparent 65%), var(--bg);
+  padding-top:clamp(80px,13vw,160px);padding-bottom:clamp(80px,13vw,160px)}
+.final--type .final-in{max-width:720px}
+.final--type h2{color:var(--ink);font-size:clamp(28px,5.2vw,58px);letter-spacing:-.03em;line-height:1.02}
+.final--type p{color:var(--muted);opacity:1}
+.final--type .btn-line{border-color:var(--line);color:var(--ink)}
+.final--type .btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+@media(max-width:1000px){
+  .grid--type .card.wide{grid-column:span 2;min-height:170px}
+  .split--type{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .hero--type h1{font-size:clamp(34px,11.5vw,64px)}
+  .grid--type{grid-template-columns:1fr}
+  .grid--type .card.wide{grid-column:auto;aspect-ratio:1/1}
+}
+
 @media(max-width:1000px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .card.wide{grid-column:span 2}
@@ -229,13 +301,10 @@ h2 em{font-style:normal;color:var(--accent)}
 
 <main>
 
-<section class="hero" id="top">
-  <div class="hero-img">
-    <img src="img/hero.jpg" alt="ТОПОР — барбершоп" width="1600" height="1067" fetchpriority="high">
-  </div>
+<section class="hero hero--type" id="top">
   <div class="hero-in">
-    <div class="hero-lbl">Красноярск · свой барбершоп</div>
-    <h1>Стрижка, которая держит форму</h1>
+    <div class="hero-lbl">Барбершоп · Красноярск</div>
+    <h1>Стрижка, которая <em>держит форму</em></h1>
     <p class="hero-lede">Мужские стрижки, бритьё, борода. Записываем на точное время — без очередей и «подождите двадцать минут».</p>
     <div class="hero-acts">
       <a class="btn btn-fill" href="#price">Цены и услуги</a>
@@ -255,13 +324,13 @@ h2 em{font-style:normal;color:var(--accent)}
     <h2>Что <em>делаем</em></h2>
     <p>Каждый гость — отдельное время. Ниже то, за чем приходят чаще всего.</p>
   </div>
-  <div class="grid">
-    <figure class="card rv"><img src="img/i1.jpg" alt="Мужская стрижка" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Стрижка</b><span>машинка, ножницы, укладка</span></figcaption></figure>
-    <figure class="card rv d1"><img src="img/i2.jpg" alt="Бритьё опасной бритвой" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Бритьё</b><span>опасная бритва, горячее полотенце</span></figcaption></figure>
-    <figure class="card rv d2"><img src="img/i3.jpg" alt="Уход за бородой" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Борода</b><span>форма, триммер, масло</span></figcaption></figure>
-    <figure class="card rv"><img src="img/i4.jpg" alt="Оформление контура" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Оформление</b><span>контур и детали</span></figcaption></figure>
-    <figure class="card wide rv d1"><img src="img/i5.jpg" alt="Детская стрижка" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Дети</b><span>с 6 лет, спокойно</span></figcaption></figure>
-    <figure class="card rv d2"><img src="img/i6.jpg" alt="Интерьер барбершопа" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Атмосфера</b><span>кофе и музыка</span></figcaption></figure>
+  <div class="grid grid--type">
+    <figure class="card rv" data-n="01"><div><b>Стрижка</b><i>машинка, ножницы, укладка</i></div></figure>
+    <figure class="card rv d1" data-n="02"><div><b>Бритьё</b><i>опасная бритва, горячее полотенце</i></div></figure>
+    <figure class="card rv d2" data-n="03"><div><b>Борода</b><i>форма, триммер, масло</i></div></figure>
+    <figure class="card rv" data-n="04"><div><b>Оформление</b><i>контур и детали</i></div></figure>
+    <figure class="card wide rv d1" data-n="05"><div><b>Дети<br><i>с 6 лет, спокойно</i></b></div></figure>
+    <figure class="card rv d2" data-n="06"><div><b>Атмосфера</b><i>кофе и музыка</i></div></figure>
   </div>
 </section>
 
@@ -291,9 +360,12 @@ h2 em{font-style:normal;color:var(--accent)}
 </section>
 
 <section class="sec" id="about" style="padding-top:0">
-  <div class="split">
-    <div class="split-img rv">
-      <img src="img/about.jpg" alt="О барбершопе" width="1100" height="1100" loading="lazy">
+  <div class="split split--type">
+    <div class="split-mark rv">
+      <div class="sm-row"><b>1</b><span>мастер · один гость · одно время</span></div>
+      <div class="sm-row"><b>50'</b><span>средняя посадка в кресло — стрижка с обсуждением формы</span></div>
+      <div class="sm-row"><b>0</b><span>минут ожидания — записываем на точное время</span></div>
+      <div class="sm-row"><b>∞</b><span>кофе и музыка входят в стрижку</span></div>
     </div>
     <div>
       <div class="lbl rv">О барбершопе</div>
@@ -308,10 +380,7 @@ h2 em{font-style:normal;color:var(--accent)}
   </div>
 </section>
 
-<section class="final" id="contacts">
-  <div class="final-img">
-    <img src="img/final.jpg" alt="ТОПОР" width="1100" height="1100" loading="lazy">
-  </div>
+<section class="final final--type" id="contacts">
   <div class="final-in">
     <h2 class="rv">Запишитесь — подберём время</h2>
     <p class="rv d1">Скажите, что нужно и когда удобно. Ответим и подтвердим.</p>
